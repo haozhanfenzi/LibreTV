@@ -3,6 +3,29 @@
 // GitHub Pages 没有服务端注入环境变量，在此锁定访问密码的 SHA-256 哈希（默认密码 libretv），后方占位符无法覆盖
 window.__ENV__ = window.__ENV__ || {};
 Object.defineProperty(window.__ENV__, 'PASSWORD', { value: 'ddb0b6f14ce7524c2c625adb7e26e7b05cb56bfc65cb902236c2c440ce070df8', writable: false, configurable: false });
+// 直连优先：搜索请求先直连资源站（支持 CORS 的站可免代理），直连失败或超时再走配置的代理
+(function () {
+    var _fetch = window.fetch.bind(window);
+    var PROXY_PREFIX = 'https://api.allorigins.win/raw?url=';
+    window.fetch = function (input, init) {
+        var url = typeof input === 'string' ? input : (input && input.url) || '';
+        if (url.indexOf(PROXY_PREFIX) === 0) {
+            var directUrl = decodeURIComponent(url.slice(PROXY_PREFIX.length));
+            var dc = new AbortController();
+            var timer = setTimeout(function () { dc.abort(); }, 5000);
+            var directInit = Object.assign({}, init || {}, { signal: dc.signal });
+            return _fetch(directUrl, directInit).then(function (resp) {
+                clearTimeout(timer);
+                if (resp.ok) return resp;
+                return _fetch(url, init);
+            }).catch(function () {
+                clearTimeout(timer);
+                return _fetch(url, init);
+            });
+        }
+        return _fetch(input, init);
+    };
+})();
 </script>
 <!DOCTYPE html>
 <html lang="zh">
