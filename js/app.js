@@ -709,7 +709,7 @@ async function search() {
             window.history.pushState(
                 { search: query },
                 `搜索: ${query} - LibreTV`,
-                `/s=${encodedQuery}`
+                `${window.location.pathname.replace(/[^/]*$/, '')}s=${encodedQuery}`
             );
             // 更新页面标题
             document.title = `搜索: ${query} - LibreTV`;
