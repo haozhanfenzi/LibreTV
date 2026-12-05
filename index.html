@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<script>
+// GitHub Pages 没有服务端注入环境变量，在此锁定访问密码的 SHA-256 哈希（默认密码 libretv），后方占位符无法覆盖
+window.__ENV__ = window.__ENV__ || {};
+Object.defineProperty(window.__ENV__, 'PASSWORD', { value: 'ddb0b6f14ce7524c2c625adb7e26e7b05cb56bfc65cb902236c2c440ce070df8', writable: false, configurable: false });
+</script>
+<!DOCTYPE html>
 <html lang="zh">
 <head>
     <meta charset="UTF-8">
