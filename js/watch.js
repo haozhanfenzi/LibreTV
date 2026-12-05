@@ -4,7 +4,7 @@ window.onload = function() {
     const currentParams = new URLSearchParams(window.location.search);
     
     // 创建player.html的URL对象
-    const playerUrlObj = new URL("player.html", window.location.origin);
+    const playerUrlObj = new URL("player.html", window.location.href);
     
     // 更新状态文本
     const statusElement = document.getElementById('redirect-status');
