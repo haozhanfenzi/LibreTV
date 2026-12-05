@@ -1,5 +1,5 @@
 // 全局常量配置
-const PROXY_URL = 'https://corsproxy.io/?url=';    // GitHub Pages 无服务端代理，改用公共 CORS 代理
+const PROXY_URL = 'https://api.allorigins.win/raw?url=';    // GitHub Pages 无服务端代理，改用免费 CORS 代理 AllOrigins
 // const HOPLAYER_URL = 'https://hoplayer.com/index.html';
 const SEARCH_HISTORY_KEY = 'videoSearchHistory';
 const MAX_HISTORY_ITEMS = 5;
